@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Sayang 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CONFETTI CANVAS -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="handleLightboxClick(event)">
+  <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+  <p id="lightbox-heart">♥ tap di luar untuk menutup ♥</p>
+</div>
+
+<!-- ENVELOPE -->
+<div id="envelope-screen">
+  <div class="env-wrap" onclick="openEnvelope()">
+    <div class="envelope">
+      <div class="env-body">
+        <div class="env-bottom"></div>
+        <div class="env-letter">Surat Kecil Untuk Erinne 🌹<br>Tekan disini dongg...</div>
+      </div>
+      <div class="env-top-flap"></div>
+    </div>
+    <p class="tap-hint">✦ Tap untuk membuka ✦</p>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main">
+
+  <!-- Hero -->
+  <div class="hero">
+    <p class="hero-sub">✦ Hari yang paling spesial ✦</p>
+    <h1 class="hero-title">Happy <span>Birthday,</span><br>Sayangku 🌹</h1>
+    <p class="hero-date">Semoga hari ini seindah senyummu</p>
+    <div class="divider">♥ ♥ ♥</div>
+  </div>
+
+  <!-- Message + Photos -->
+  <div class="message-section">
+
+    <!-- Left Photos -->
+    <div class="photo-stack">
+      <div class="photo-slot" id="slot1">
+        <input type="file" accept="image/*" onchange="loadPhoto(event,'slot1')">
+        <div class="photo-placeholder">
+          <img src="1.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Foto 1</span>
+        </div>
+        <div class="zoom-hint"><span>🔍</span></div>
+      </div>
+      <div class="photo-slot" id="slot2">
+        <input type="file" accept="image/*" onchange="loadPhoto(event,'slot2')">
+        <div class="photo-placeholder">
+          <img src="2.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Foto 2</span>
+        </div>
+        <div class="zoom-hint"><span>🔍</span></div>
+      </div>
+    </div>
+
+    <!-- Center Letter -->
+    <div class="letter-card">
+      <p>
+        Selamat ulang tahun sayangkuu...
+        Di hari yang spesial ini,
+        aku pengen kamu buat tau kalo kamu itu berharga banget buat aku.
+        semoga hadiah kecil dari aku ini berarti buat kamu yaaa
+      </p>
+      <p>
+        Sifatmu, tingkahmu, cengengmu itu buat aku seneng kooo
+        sorry ya aku tadi sempet marah urusan bang putu
+        aku ga tahan lagi kesusu ngerjain tapi kamu malah chat sama cowo lain
+        dan ditunjukkin ke aku, aku jadi kayak..... ya kesusu ku itu bodoamat buat kamu
+      </p>
+      <p>
+        Semoga di usiamu yang baru ini, semua impianmu perlahan-lahan
+        menjadi nyata, dan semoga aku selalu bisa ada di sisimu
+        untuk merayakan setiap momennya.
+      </p>
+      <div class="letter-sign">— untuk sayangku, Erinne ♥</div>
+    </div>
+
+    <!-- Right Photos -->
+    <div class="photo-stack">
+      <div class="photo-slot" id="slot3">
+        <input type="file" accept="image/*" onchange="loadPhoto(event,'slot3')">
+        <div class="photo-placeholder">
+           <img src="3.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Foto 3</span>
+        </div>
+        <div class="zoom-hint"><span>🔍</span></div>
+      </div>
+      <div class="photo-slot" id="slot4">
+        <input type="file" accept="image/*" onchange="loadPhoto(event,'slot4')">
+        <div class="photo-placeholder">
+            <img src="4.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Foto 4</span>
+        </div>
+        <div class="zoom-hint"><span>🔍</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Cake Section -->
+  <div class="cake-section">
+    <div class="divider">♥ ♥ ♥</div>
+    <br>
+    <button class="cake-btn" onclick="triggerCake()">🎂 Happy Birthday Erinne</button>
+    <br>
+    <div class="cake-wrap">
+      <svg class="cake-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="138" rx="72" ry="10" fill="#f5d5dc" opacity="0.5"/>
+        <rect x="20" y="100" width="120" height="38" rx="8" fill="#f07080"/>
+        <rect x="20" y="100" width="120" height="12" rx="4" fill="#e8637a"/>
+        <rect x="32" y="68" width="96" height="34" rx="6" fill="#f9a0b0"/>
+        <rect x="32" y="68" width="96" height="10" rx="4" fill="#f07080"/>
+        <rect x="46" y="44" width="68" height="26" rx="5" fill="#ffc8d4"/>
+        <rect x="46" y="44" width="68" height="8" rx="4" fill="#f9a0b0"/>
+        <circle cx="50" cy="100" r="6" fill="white" opacity="0.8"/>
+        <circle cx="70" cy="100" r="6" fill="white" opacity="0.8"/>
+        <circle cx="90" cy="100" r="6" fill="white" opacity="0.8"/>
+        <circle cx="110" cy="100" r="6" fill="white" opacity="0.8"/>
+        <path d="M46 52 Q55 58 64 52 Q73 58 82 52 Q91 58 100 52 Q109 58 114 52" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Candle 1 -->
+        <rect x="60" y="30" width="8" height="16" rx="2" fill="#f9d5dc"/>
+        <ellipse id="flame1" class="flame" cx="64" cy="28" rx="4" ry="6" fill="#ffd700"/>
+        <ellipse cx="64" cy="30" rx="2" ry="3" fill="#ff8c00"/>
+        <!-- Candle 2 -->
+        <rect x="76" y="26" width="8" height="20" rx="2" fill="#c8e6c9"/>
+        <ellipse id="flame2" class="flame" cx="80" cy="24" rx="4" ry="6" fill="#ffd700"/>
+        <ellipse cx="80" cy="26" rx="2" ry="3" fill="#ff8c00"/>
+        <!-- Candle 3 -->
+        <rect x="92" y="30" width="8" height="16" rx="2" fill="#bbdefb"/>
+        <ellipse id="flame3" class="flame" cx="96" cy="28" rx="4" ry="6" fill="#ffd700"/>
+        <ellipse cx="96" cy="30" rx="2" ry="3" fill="#ff8c00"/>
+        <text x="34" y="94" font-size="12" fill="white" opacity="0.8">♥</text>
+        <text x="118" y="94" font-size="12" fill="white" opacity="0.8">♥</text>
+        <text x="44" y="62" font-size="9" fill="white" opacity="0.7">★</text>
+        <text x="108" y="62" font-size="9" fill="white" opacity="0.7">★</text>
+      </svg>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
